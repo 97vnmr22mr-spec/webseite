@@ -11,8 +11,8 @@
 @font-face{font-family:"Red Hat Display";src:url(fonts/red-hat-display-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
 @font-face{font-family:"Red Hat Text";src:url(fonts/red-hat-text-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
 /* 60 % Weiß, 30 % Blau, 10 % Orange. Orange nur für das, was hängen bleiben soll:
-   „Ich übersetze“ (Einstieg), aktueller Job (Werdegang), Kontakt */
-:root{color-scheme:light;--white:#fff;--blue:#14388f;--deep:#0c2461;--orange:#ff7a1a;--grey:#4a5876;--line:#d3daea;--soft:#d3dcf5;interpolate-size:allow-keywords}
+   Name (Einstieg), aktueller Job (Werdegang), Kontakt */
+:root{color-scheme:light;--white:#fff;--blue:#0b4a6e;--deep:#062f49;--orange:#ff7a1a;--grey:#48606f;--line:#cddde6;--soft:#d0e4ee;interpolate-size:allow-keywords}
 *,*::before,*::after{box-sizing:border-box}*{min-width:0}
 body{margin:0;background:var(--white);color:var(--deep);font:17px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
 .in{padding-inline:max(5vw,20px)}.in>*{max-width:1160px;margin-inline:auto}
@@ -28,9 +28,8 @@ a{color:inherit}
 
 /* Einstieg */
 .hero{background:var(--blue);color:#fff;padding-block:clamp(72px,11vw,152px)}
-h1{font-size:clamp(46px,8vw,108px);font-weight:800;letter-spacing:-.03em;line-height:1}
+h1{font-size:clamp(46px,8vw,108px);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--orange)}
 .hero .lead{margin-top:32px;font:700 clamp(25px,3.2vw,42px)/1.3 "Red Hat Display",system-ui,sans-serif;max-width:24em;text-wrap:balance}
-mark{background:var(--orange);color:var(--deep);padding:.04em .3em .1em;border-radius:.25em;white-space:nowrap}
 .lead+p{margin-top:24px;font-size:clamp(18px,1.6vw,21px);color:var(--soft);max-width:36em;text-wrap:pretty}
 
 /* Aufklappbare Zeilen */
@@ -39,13 +38,13 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .acc details:first-child{border-top:1px solid var(--line)}
 .acc summary,.body{display:grid;grid-template-columns:3fr 9fr;gap:4px 32px}
 .acc summary{position:relative;align-items:center;min-height:92px;padding:18px 80px 18px 24px;border-radius:14px;transition:background .2s}
-.acc summary:hover{background:#eef2fc}
+.acc summary:hover{background:#e8f2f7}
 .acc summary::before,.acc summary::after{content:"";position:absolute;right:36px;top:50%;width:18px;height:3px;margin-top:-1.5px;border-radius:2px;background:currentColor;transition:transform .25s}
 .acc summary::after{transform:rotate(90deg)}
 .acc [open]>summary::after{transform:none}
 .when{font-weight:500;color:var(--grey)}
 small{display:block;font-size:16px;margin-top:4px;color:var(--grey)}
-.body{padding:6px 24px 36px}
+.body{padding:6px 80px 36px 24px}
 .body>div{grid-column:2;display:grid;gap:14px;max-width:44em}
 .body ul{display:grid;gap:8px}
 .body li{padding-left:22px;position:relative}
@@ -53,17 +52,17 @@ small{display:block;font-size:16px;margin-top:4px;color:var(--grey)}
 details::details-content{height:0;overflow:clip;transition:height .3s ease,content-visibility .3s allow-discrete}
 details[open]::details-content{height:auto}
 
-/* Zwei Zeitlinien: links Beruf (rechtsbündig), rechts Ausbildung (linksbündig), neueste Station oben */
-.heads{display:grid;grid-template-columns:1fr 1fr;gap:136px;font:800 26px "Red Hat Display",system-ui,sans-serif;color:var(--blue);margin-bottom:20px}
-.heads span:first-child{text-align:right}
-.tl{margin:0;padding:0;list-style:none;position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto) 1fr auto;gap:24px 136px;align-items:start}
-.tl::before,.tl::after{content:"";position:absolute;left:calc(50% - 25.5px);top:0;bottom:0;width:3px;border-radius:2px;background:var(--blue)}.tl::after{left:calc(50% + 22.5px)}
+/* Zwei Zeitlinien: Beruf am linken Rand, Ausbildung am rechten Rand, Text dazwischen, neueste Station oben */
+.heads{display:grid;grid-template-columns:1fr 1fr;gap:64px;padding:0 54px;font:800 26px "Red Hat Display",system-ui,sans-serif;color:var(--blue);margin-bottom:20px}
+.heads span:last-child{text-align:right}
+.tl{margin:0;padding:0 54px;list-style:none;position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto) 1fr auto;gap:24px 64px;align-items:start}
+.tl::before,.tl::after{content:"";position:absolute;left:8.5px;top:0;bottom:0;width:3px;border-radius:2px;background:var(--blue)}.tl::after{left:auto;right:8.5px}
 .tl>li{position:relative;z-index:1;grid-row:var(--r)}
 .tl>.l{grid-column:1}.tl>.r{grid-column:2;margin-top:76px}.tl>.r:last-child{margin-top:0}.tl>.long{grid-row:2/7}
 .tl>li::before{content:"";position:absolute;top:4px;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--blue)}
-.tl>.l::before{right:-54px}.tl>.r::before{left:-54px}
-.l{text-align:right}.l .dots{justify-items:end}.l .dots li{padding:0 20px 0 0}.l .dots li::before{left:auto;right:0}
-.tl h3{margin-top:4px}.tl p{text-wrap:pretty}.org+p{hyphens:auto}
+.tl>.l::before{left:-54px}.tl>.r::before{right:-54px}
+.r{text-align:right}.r .mods{justify-content:flex-end}
+.tl h3{margin-top:4px}.tl p{text-wrap:pretty}
 .org{color:var(--blue);font-weight:500;margin-top:4px}
 .org+p,.dots{margin-top:10px}
 .typ{display:none}
@@ -76,28 +75,29 @@ details[open]::details-content{height:auto}
 .tl summary:hover,.tl [open]>summary{background:var(--blue);color:#fff}
 .more{padding-top:16px}.more h4{margin:16px 0 8px}.more h4:first-child{margin-top:0}
 .mods{display:flex;flex-wrap:wrap;gap:7px}
-.mods li{background:#edf1fb;border-radius:8px;padding:5px 11px;font-size:15px;line-height:1.4}
-.tl>.l{background:#edf1fb;border-radius:20px;padding:20px 28px 24px}.tl>.l::before{top:24px}
+.mods li{background:#e8f2f7;border-radius:8px;padding:5px 11px;font-size:15px;line-height:1.4}
+.tl>.l{background:#e8f2f7;border-radius:20px;padding:20px 28px 24px}.tl>.l::before{top:24px}
 /* Die eine Station, die auffallen soll */
 .tl .key{background:var(--orange);border-radius:20px;padding:24px 28px 28px}
 .key h3{font-size:clamp(25px,2.6vw,34px);font-weight:800;letter-spacing:-.02em}
 .key .when,.key .org{color:var(--deep);font-weight:700}.key .dots{font-weight:500}
-.tl>.key::before{background:var(--orange);width:28px;height:28px;top:26px}.tl>.l.key::before{right:-58px}
+.tl>.key::before{background:var(--orange);width:28px;height:28px;top:26px}.tl>.l.key::before{left:-58px}
 
 /* Person */
-.me .chips li{border-color:#9db2ea;color:#fff}
+.me .chips li{border-color:#8dbad3;color:#fff}
 .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:32px clamp(28px,4vw,64px)}
 .tri p{margin-top:10px;color:var(--soft)}
 .eh{margin-top:48px}
 
 /* Projekte */
 .blue{background:var(--blue);color:#fff}
-.blue .acc details{border-color:#4868b8}
-.blue .acc summary:hover{background:#2148a6}
+.blue .acc details{border-color:#3d7699}
+.blue .acc summary:hover{background:#125a83}
 .blue .when,.blue .body{color:var(--soft)}
 .blue b,.blue h4{color:#fff}
 .blue :focus-visible{outline-color:#fff}
-.repo{justify-self:start;border:1.5px dashed #9db2ea;border-radius:10px;padding:9px 16px}
+.link{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:700;text-underline-offset:5px}
+.repo{justify-self:start;border:1.5px dashed #8dbad3;border-radius:10px;padding:9px 16px}
 
 /* Developer-Stack */
 .dev{display:grid;grid-template-columns:1fr 1fr;gap:44px clamp(32px,6vw,88px)}
@@ -121,17 +121,15 @@ footer :focus-visible{outline-color:#fff}
  .acc summary{grid-template-columns:1fr;padding:18px 60px 18px 0}
  .acc summary::before,.acc summary::after{right:20px}
  .body{display:block;padding:6px 0 32px}
+ .org+p{hyphens:auto}
  .heads{display:none}.tri{grid-template-columns:1fr}
- .tl{display:block;padding:0 34px}.tl::before{left:8.5px}.tl::after{left:auto;right:8.5px}
+ .tl{display:block;padding:0 34px}
  .tl>.r:first-child{margin-top:0}.tl>*+.l,.tl>*+.r,.tl>*+.r:last-child{margin-top:40px}
- /* Mobil liegen die Linien außen: Beruf am linken, Ausbildung am rechten Rand */
- .l{text-align:left}.l .dots{justify-items:start}.l .dots li{padding:0 0 0 20px}.l .dots li::before{left:0;right:auto}
- .r{text-align:right}.r .mods{justify-content:flex-end}
- .tl>.l::before{left:-34px;right:auto}.tl>.r::before{left:auto;right:-34px}
+ .tl>.l::before{left:-34px}.tl>.r::before{right:-34px}
  .tl>.l{padding:18px 20px 20px}
- .tl .key{padding:20px}.tl>.l.key::before{left:-38px;right:auto;top:20px}
+ .tl .key{padding:20px}.tl>.l.key::before{left:-38px;top:20px}
  .key h3{font-size:22px}
- .typ{display:inline-block;margin-right:10px;padding:1px 9px;border-radius:7px;background:#edf1fb;color:var(--blue);font-size:14px;font-weight:700}
+ .typ{display:inline-block;margin-right:10px;padding:1px 9px;border-radius:7px;background:#e8f2f7;color:var(--blue);font-size:14px;font-weight:700}
  .l .typ{display:table;background:#fff;margin-bottom:6px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::details-content{transition:none!important}}
@@ -143,8 +141,8 @@ footer :focus-visible{outline-color:#fff}
 <section class="in hero" id="start">
   <div>
     <h1>Jonathan Czarnecki</h1>
-    <p class="lead">IT, Fachbereich und Führungsebene sprechen oft verschiedene Sprachen. <mark>Ich übersetze.</mark></p>
-    <p>Als Werkstudent in der Unternehmensberatung arbeite ich für Versicherungen, am liebsten an technischen Themen. Ich höre erst zu, bringe dann Struktur rein und habe am meisten Spaß, wenn ein Team gemeinsam ans Ziel kommt.</p>
+    <p class="lead">Ich mag Software. Noch lieber mag ich die Menschen, mit denen ich sie entwickle.</p>
+    <p>Im Team höre ich erst zu, sage ehrlich, was ich denke, und achte darauf, dass alle mitkommen. Bei Software will ich wissen, was dahintersteckt, und programmiere am liebsten gleich selbst. In der Unternehmensberatung kommt beides zusammen: Dort arbeite ich zwischen denen, die Software bauen, und denen, die sie im Alltag nutzen.</p>
   </div>
 </section>
 
@@ -167,12 +165,17 @@ footer :focus-visible{outline-color:#fff}
 <section class="in blue" id="projekte"><div>
   <h2>Projekte</h2>
   <div class="acc">
-    <details name="pj"><summary><span class="when">Planungsapp</span><div><h3>M-Planner</h3></div></summary>
+    <details><summary><span class="when">Planungsapp</span><div><h3>M-Planner</h3></div></summary>
       <div class="body"><div><p>Eine lokale Planungsapp für Studium und Arbeit. Sie verbindet Kalender, Aufgaben und Fokusblöcke und macht Terminkonflikte sichtbar.</p>
         <h4>Tech-Stack</h4><ul><li><b>React, TypeScript, Tailwind:</b> Oberfläche im Browser</li><li><b>FastAPI:</b> Schnittstelle und Programmlogik in Python</li><li><b>SQLite:</b> lokale Datenhaltung</li><li><b>Ollama:</b> optionales lokales Sprachmodell für Chat und Einplanung</li></ul></div></div></details>
-    <details name="pj"><summary><span class="when">Lernquiz</span><div><h3>LernCoach</h3></div></summary>
+    <details><summary><span class="when">Lernquiz</span><div><h3>LernCoach</h3></div></summary>
       <div class="body"><div><p>Ein Quiz für das Terminal, das beim Lernen hilft. Aus hochgeladenen Skripten entsteht mit KI ein Fragenkatalog, der anschließend abgefragt wird.</p>
         <h4>Tech-Stack</h4><ul><li><b>Python:</b> Programmlogik und Quiz im Terminal</li><li><b>KI-Modell:</b> erstellt Fragen aus den Skripten</li></ul></div></div></details>
+    <details><summary><span class="when">Bachelorarbeit</span><div><h3>Kommunikation als Erfolgsfaktor in IT-Projekten</h3></div></summary>
+      <div class="body"><div><p>Warum hakt es in IT-Projekten so oft an der Kommunikation, obwohl es genug Werkzeuge gibt? Dafür habe ich zwei zusammenhängende Projekte untersucht, ein Konzept entwickelt und es in Interviews mit Fachleuten bewerten lassen. Sie hielten es für praxistauglich. Im Projektalltag erprobt ist es noch nicht.</p>
+        <h4>Das Konzept</h4><ul><li>Rollen und Verantwortlichkeiten</li><li>Prozesse für Entscheidungen, Freigaben und Eskalationen</li><li>Formate für den regelmäßigen Austausch</li><li>Kanäle mit festem Ablageort</li><li>Dokumentation und Wissensmanagement</li></ul>
+        <p><b>Was ich mitnehme:</b> Mehr Meetings helfen selten. Klare Strukturen schon.</p>
+        <p><a class="link" href="https://blog.fh-wedel.de/artikel/kommunikation-als-erfolgsfaktor-in-it-projekten-2">Artikel im Blog der FH Wedel lesen</a></p></div></div></details>
   </div>
 </div></section>
 
